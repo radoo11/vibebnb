@@ -91,8 +91,42 @@ const listings = [
   },
 ];
 
+// In-memory favorites store (list of listing IDs)
+const favoriteIds = new Set();
+
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+// Return array of favorite listing IDs
+app.get("/api/favorites", (req, res) => {
+  res.json(Array.from(favoriteIds));
+});
+
+// Add a listing ID to favorites
+app.post("/api/favorites", (req, res) => {
+  const { id } = req.body || {};
+  if (typeof id !== "number") {
+    return res.status(400).json({ error: "Invalid or missing 'id' (number)" });
+  }
+
+  const exists = listings.some((l) => l.id === id);
+  if (!exists) {
+    return res.status(404).json({ error: "Listing not found" });
+  }
+
+  favoriteIds.add(id);
+  res.status(201).json({ success: true, favorites: Array.from(favoriteIds) });
+});
+
+// Remove a listing ID from favorites
+app.delete("/api/favorites/:id", (req, res) => {
+  const id = Number(req.params.id);
+  if (Number.isNaN(id)) {
+    return res.status(400).json({ error: "Invalid 'id' param" });
+  }
+  favoriteIds.delete(id);
+  res.json({ success: true, favorites: Array.from(favoriteIds) });
 });
 
 app.get("/api/listings", (req, res) => {
