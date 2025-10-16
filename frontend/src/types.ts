@@ -9,4 +9,20 @@ export interface Apartment {
     rating: number;
     image: string;
     description: string;
+    ownerId?: number;
+}
+
+export interface OwnerReview {
+    author: string;
+    rating: number;
+    comment: string;
+    date: string;
+}
+
+export interface Owner {
+    id: number;
+    name: string;
+    avatarUrl: string;
+    joinedAt: string;
+    reviews: OwnerReview[];
 }

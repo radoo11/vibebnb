@@ -94,8 +94,65 @@ const listings = [
 // In-memory favorites store (list of listing IDs)
 const favoriteIds = new Set();
 
+// Mock owners data
+const owners = [
+  {
+    id: 1,
+    name: "Anna Kowalska",
+    avatarUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120&auto=format&fit=crop",
+    joinedAt: "2021-03-12",
+    reviews: [
+      { author: "Marcin", rating: 5.0, comment: "Bardzo pomocna i responsywna.", date: "2023-05-02" },
+      { author: "Ewa", rating: 4.9, comment: "Apartament czysty i świetna lokalizacja.", date: "2024-07-18" }
+    ]
+  },
+  {
+    id: 2,
+    name: "Piotr Nowak",
+    avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=120&auto=format&fit=crop",
+    joinedAt: "2020-08-25",
+    reviews: [
+      { author: "Kasia", rating: 4.8, comment: "Kontakt szybki, wszystko zgodnie z opisem.", date: "2022-09-10" },
+      { author: "Łukasz", rating: 5.0, comment: "Polecam, bardzo profesjonalnie.", date: "2024-03-22" }
+    ]
+  },
+  {
+    id: 3,
+    name: "Magda Zielińska",
+    avatarUrl: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=120&auto=format&fit=crop",
+    joinedAt: "2019-11-03",
+    reviews: [
+      { author: "Tomek", rating: 4.95, comment: "Świetny kontakt i elastyczność.", date: "2023-11-30" }
+    ]
+  },
+  {
+    id: 4,
+    name: "Marek Wiśniewski",
+    avatarUrl: "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=120&auto=format&fit=crop",
+    joinedAt: "2022-01-15",
+    reviews: [
+      { author: "Ola", rating: 4.85, comment: "Mieszkanie zgodne ze zdjęciami, czysto i przytulnie.", date: "2024-01-09" }
+    ]
+  }
+];
+
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+// Owners endpoints
+app.get("/api/owners", (req, res) => {
+  res.json(owners);
+});
+
+app.get("/api/owners/:id", (req, res) => {
+  const id = Number(req.params.id);
+  if (Number.isNaN(id)) {
+    return res.status(400).json({ error: "Invalid 'id' param" });
+  }
+  const owner = owners.find((o) => o.id === id);
+  if (!owner) return res.status(404).json({ error: "Owner not found" });
+  res.json(owner);
 });
 
 // Return array of favorite listing IDs
@@ -130,7 +187,12 @@ app.delete("/api/favorites/:id", (req, res) => {
 });
 
 app.get("/api/listings", (req, res) => {
-  res.json(listings);
+  // attach ownerId deterministically if not present
+  const withOwner = listings.map((l) => ({
+    ...l,
+    ownerId: typeof l.ownerId === "number" ? l.ownerId : ((l.id - 1) % (Array.isArray(owners) ? owners.length : 1)) + 1
+  }));
+  res.json(withOwner);
 });
 
 app.listen(PORT, () => {
