@@ -323,6 +323,10 @@ app.get("/api/listings", (req, res) => {
   res.json(withOwner);
 });
 
-app.listen(PORT, () => {
-  console.log(`Backend server listening on http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== "test") {
+  app.listen(PORT, () => {
+    console.log(`Backend server listening on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
