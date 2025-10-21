@@ -3,6 +3,8 @@ import Header, { Page } from './components/Header.tsx';
 import HomePage from './pages/HomePage.tsx';
 import FavoritesPage from './pages/FavoritesPage.tsx';
 import DashboardPage from './pages/DashboardPage.tsx';
+import EntertainmentPage from './pages/EntertainmentPage.tsx';
+import EntertainmentCityDetailPage from './pages/EntertainmentCityDetailPage.tsx';
 import ApartmentModal from './components/ApartmentModal.tsx';
 import ChatbotIcon from './components/ChatbotIcon.tsx';
 import { apartmentsData } from './data/apartments.ts';
@@ -27,6 +29,9 @@ const App = () => {
     }, [favorites]);
 
     const renderContent = () => {
+        if (typeof currentPage === 'object' && currentPage.kind === 'cityDetail') {
+            return <EntertainmentCityDetailPage cityId={currentPage.id} />;
+        }
         switch(currentPage) {
             case 'favorites':
                 return (
@@ -36,6 +41,10 @@ const App = () => {
                         onToggleFavorite={toggleFavorite}
                         onApartmentClick={setSelectedApartment}
                     />
+                );
+            case 'entertainment':
+                return (
+                    <EntertainmentPage onOpenCity={(id) => setCurrentPage({ kind: 'cityDetail', id })} />
                 );
             case 'dashboard':
                 return <DashboardPage />;

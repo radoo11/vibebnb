@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export type Page = 'home' | 'favorites' | 'dashboard';
+export type Page = 'home' | 'favorites' | 'dashboard' | 'entertainment' | { kind: 'cityDetail', id: number };
 
 interface HeaderProps {
     onSearch: (term: string) => void;
@@ -58,6 +58,7 @@ const Header: React.FC<HeaderProps> = ({ onSearch, onGuestsChange, onNavigate, a
                     
                     <nav className="flex items-center gap-4 sm:gap-6">
                         <button onClick={() => onNavigate('favorites')} className={`text-sm font-medium ${activePage === 'favorites' ? 'text-red-500' : 'text-gray-600'} hover:text-red-500 transition-colors`}>Ulubione</button>
+                        <button onClick={() => onNavigate('entertainment')} className={`text-sm font-medium ${(activePage === 'entertainment' || (typeof activePage === 'object' && activePage.kind === 'cityDetail')) ? 'text-red-500' : 'text-gray-600'} hover:text-red-500 transition-colors`}>Rozrywka</button>
                         <button onClick={() => onNavigate('dashboard')} className={`text-sm font-medium ${activePage === 'dashboard' ? 'text-red-500' : 'text-gray-600'} hover:text-red-500 transition-colors`}>Panel</button>
                     </nav>
                 </div>

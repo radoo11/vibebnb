@@ -155,6 +155,134 @@ app.get("/api/owners/:id", (req, res) => {
   res.json(owner);
 });
 
+// Entertainment cities data
+const entertainmentCities = [
+  {
+    id: 1,
+    name: "Paris",
+    country: "France",
+    imageUrl: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Eiffel Tower", description: "Symbol miasta z panoramicznym widokiem na Paryż." },
+      { name: "Louvre", description: "Największe muzeum sztuki na świecie z Mona Lisą." },
+      { name: "Montmartre", description: "Urokliwa dzielnica artystów z bazyliką Sacré-Cœur." }
+    ]
+  },
+  {
+    id: 2,
+    name: "New York",
+    country: "USA",
+    imageUrl: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Statue of Liberty", description: "Ikona wolności na Liberty Island." },
+      { name: "Central Park", description: "Ogromny park w sercu Manhattanu." },
+      { name: "Times Square", description: "Tętniące życiem skrzyżowanie z neonami." }
+    ]
+  },
+  {
+    id: 3,
+    name: "Tokyo",
+    country: "Japan",
+    imageUrl: "https://images.unsplash.com/photo-1517720359744-6d12f8a69e3f?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Shibuya Crossing", description: "Najsłynniejsze skrzyżowanie świata." },
+      { name: "Asakusa Senso-ji", description: "Najstarsza świątynia buddyjska w Tokyo." },
+      { name: "Tokyo Skytree", description: "Wieża z platformami widokowymi i panoramą miasta." }
+    ]
+  },
+  {
+    id: 4,
+    name: "Sydney",
+    country: "Australia",
+    imageUrl: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Sydney Opera House", description: "Słynny budynek opery nad zatoką." },
+      { name: "Harbour Bridge", description: "Most z możliwością wspinaczki i pięknymi widokami." },
+      { name: "Bondi Beach", description: "Ikoniczna plaża z idealnymi warunkami do surfingu." }
+    ]
+  },
+  {
+    id: 5,
+    name: "Rio de Janeiro",
+    country: "Brazil",
+    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Christ the Redeemer", description: "Monumentalny posąg na górze Corcovado." },
+      { name: "Sugarloaf Mountain", description: "Kolejka linowa i widoki na zatokę Guanabara." },
+      { name: "Copacabana", description: "Słynna plaża oraz nadmorski bulwar." }
+    ]
+  },
+  {
+    id: 6,
+    name: "Dubai",
+    country: "UAE",
+    imageUrl: "https://images.unsplash.com/photo-1498496294664-4f0faed6e16f?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Burj Khalifa", description: "Najwyższy budynek świata." },
+      { name: "Dubai Mall", description: "Jedno z największych centrów handlowych na świecie." },
+      { name: "Palm Jumeirah", description: "Sztuczna wyspa w kształcie palmy." }
+    ]
+  },
+  {
+    id: 7,
+    name: "London",
+    country: "UK",
+    imageUrl: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Tower of London", description: "Historyczna twierdza i klejnoty koronne." },
+      { name: "London Eye", description: "Koło widokowe nad Tamizą." },
+      { name: "British Museum", description: "Skarbnica światowej historii i kultury." }
+    ]
+  },
+  {
+    id: 8,
+    name: "Rome",
+    country: "Italy",
+    imageUrl: "https://images.unsplash.com/photo-1531572753322-ad063cecc140?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Colosseum", description: "Antyczny amfiteatr gladiatorów." },
+      { name: "Trevi Fountain", description: "Słynna barokowa fontanna." },
+      { name: "Vatican Museums", description: "Zbiory sztuki i Kaplica Sykstyńska." }
+    ]
+  },
+  {
+    id: 9,
+    name: "Bangkok",
+    country: "Thailand",
+    imageUrl: "https://images.unsplash.com/photo-1512295767273-ac109ac3acfa?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Grand Palace", description: "Kompleks pałacowy i świątynie." },
+      { name: "Wat Arun", description: "Świątynia Świtu nad rzeką Chao Phraya." },
+      { name: "Chatuchak Market", description: "Ogromny weekendowy targ." }
+    ]
+  },
+  {
+    id: 10,
+    name: "Barcelona",
+    country: "Spain",
+    imageUrl: "https://images.unsplash.com/photo-1505731132164-cca9034b8d5a?q=80&w=1600&auto=format&fit=crop",
+    attractions: [
+      { name: "Sagrada Família", description: "Niezakończone arcydzieło Gaudíego." },
+      { name: "Park Güell", description: "Kolorowe mozaiki i widoki na miasto." },
+      { name: "La Rambla", description: "Słynny deptak pełen życia." }
+    ]
+  }
+];
+
+// Entertainment endpoints
+app.get("/api/entertainment/cities", (req, res) => {
+  const list = entertainmentCities.map(({ id, name, country, imageUrl }) => ({ id, name, country, imageUrl }));
+  res.json(list);
+});
+
+app.get("/api/entertainment/cities/:id", (req, res) => {
+  const id = Number(req.params.id);
+  if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid 'id' param" });
+  const city = entertainmentCities.find(c => c.id === id);
+  if (!city) return res.status(404).json({ error: "City not found" });
+  res.json(city);
+});
+
 // Return array of favorite listing IDs
 app.get("/api/favorites", (req, res) => {
   res.json(Array.from(favoriteIds));
